@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Restoran Maris · Vodice — Mrak mora, svjetlo stola</title>
-<meta name="description" content="Restoran Maris, Vodice. Večeri uz Jadran — svježa riba, školjke i plodovi mora. Stella maris, zvijezda mora. Elegantna mediteranska kuhinja." />
+<title>Restoran Maris · Vodice, ACI marina | roštilj, riba i odresci</title>
+<meta name="description" content="Restoran Maris, Artina ul. 13a uz ACI marinu u Vodicama. Mediteranska kuhinja: riba i plodovi mora s gradela, odresci, doručak do 12 h. Otvoreno 8–24 h." />
+<link rel="canonical" href="https://artme-nx.github.io/restoran-maris-v6/" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+<!-- TODO[klijent]: favicon je tekstualni logotip u bojama znaka lokala. Zatražiti originalnu datoteku logotipa (MARIS RESTAURANT) za favicon i header. -->
+<meta property="og:type" content="restaurant" />
+<meta property="og:title" content="Restoran Maris · Vodice, ACI marina" />
+<meta property="og:description" content="Mediteranska kuhinja uz ACI marinu u Vodicama. Riba i plodovi mora s gradela, odresci, doručak do 12 h. Otvoreno svaki dan 8–24 h." />
+<meta property="og:url" content="https://artme-nx.github.io/restoran-maris-v6/" />
+<meta property="og:image" content="https://artme-nx.github.io/restoran-maris-v6/img/maris-aci-marina-suton-vodice.webp" />
+<meta property="og:locale" content="hr_HR" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
@@ -13,8 +24,8 @@
     --bg:#07111F;            /* deep navy / near-black */
     --bg-2:#0C1B2D;
     --bg-3:#102338;
-    --teal:#3FB4A6;
-    --teal-soft:#5FCBBC;
+    --teal:#3FA8C4;         /* brand cyan — uzorkovan s logotipa/neonskog znaka lokala */
+    --teal-soft:#63C3DA;
     --gold:#C9A86A;
     --gold-soft:#E0C994;
     --cream:#F3ECDD;
@@ -54,7 +65,7 @@
   /* HERO */
   .hero{position:relative;height:100vh;min-height:660px;overflow:hidden;display:flex;align-items:flex-end}
   .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform;
-    background-image:linear-gradient(rgba(7,17,31,.55),rgba(7,17,31,.30) 40%,rgba(7,17,31,.92)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=80')}
+    background-image:linear-gradient(rgba(7,17,31,.55),rgba(7,17,31,.30) 40%,rgba(7,17,31,.92)),url('img/maris-aci-marina-suton-vodice.webp')}
   .hero-inner{position:relative;z-index:2;padding-bottom:clamp(60px,9vw,120px)}
   .hero .eyebrow{margin-bottom:24px;display:flex;align-items:center;gap:14px}
   .hero .eyebrow .star{width:18px;height:18px}
@@ -87,8 +98,22 @@
   .menu-block .cat .ln{flex:1;height:1px;background:var(--line)}
   .menu-block .cat .num{font-size:12px;letter-spacing:.2em;color:var(--muted)}
   .dishes{display:grid;grid-template-columns:1fr 1fr;gap:34px 60px}
-  .dish .dn{font-family:var(--font-display);font-size:23px;color:var(--cream);font-weight:500}
+  .dish .dn{font-family:var(--font-display);font-size:23px;color:var(--cream);font-weight:500;
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .dish .dn .dp{font-family:var(--font-body);font-size:14.5px;font-weight:400;color:var(--gold);white-space:nowrap}
   .dish .dd{color:var(--muted);font-size:15px;margin-top:5px;max-width:44ch}
+  .menu-note{max-width:780px;margin:14px auto 0;text-align:center;color:var(--muted);font-size:14.5px}
+  .menu-note strong{color:var(--txt);font-weight:400}
+
+  /* FAQ */
+  .faq{padding:clamp(80px,11vw,140px) 0}
+  .faq .head{text-align:center;margin-bottom:60px}
+  .faq .head h2{font-size:clamp(34px,5vw,62px);color:var(--cream);margin-top:14px;font-weight:300}
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.4vw,50px)}
+  .faq-item{border-top:1px solid var(--line);padding-top:22px}
+  .faq-item h3{font-size:22px;color:var(--cream);font-weight:400;margin-bottom:8px;line-height:1.3}
+  .faq-item p{color:var(--muted);font-size:15px}
+  .faq-item p a{color:var(--gold)}
 
   /* STORY */
   .story{padding:clamp(90px,12vw,160px) 0}
@@ -161,7 +186,7 @@
 
   .mobile-bar{display:none}
   @media(max-width:980px){
-    .menu .dishes,.story-grid,.loc-grid,.gal-grid{grid-template-columns:1fr}
+    .menu .dishes,.story-grid,.loc-grid,.gal-grid,.faq-grid{grid-template-columns:1fr}
     .g1,.g2,.g3,.g4,.g5{grid-column:span 1;aspect-ratio:16/10}
     .map-wrap,.map-frame{min-height:340px}
   }
@@ -179,6 +204,70 @@
     .hero-line .bar::after{animation:none}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://artme-nx.github.io/restoran-maris-v6/#restaurant",
+  "name": "Restoran Maris",
+  "url": "https://artme-nx.github.io/restoran-maris-v6/",
+  "image": [
+    "https://artme-nx.github.io/restoran-maris-v6/img/maris-aci-marina-suton-vodice.webp",
+    "https://artme-nx.github.io/restoran-maris-v6/img/maris-interijer-neon-znak.webp",
+    "https://artme-nx.github.io/restoran-maris-v6/img/maris-plata-prsut-sir-marina-suton.webp"
+  ],
+  "telephone": "+385996615770",
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "servesCuisine": ["Mediteranska", "Riba i plodovi mora", "Roštilj"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Artina ul. 13a",
+    "addressLocality": "Vodice",
+    "postalCode": "22211",
+    "addressRegion": "Šibensko-kninska županija",
+    "addressCountry": "HR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 43.7582477, "longitude": 15.7792147 },
+  "hasMap": "https://maps.google.com/?cid=2991319672935498844",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "08:00",
+      "closes": "24:00"
+    }
+  ],
+  "hasMenu": "https://artme-nx.github.io/restoran-maris-v6/#menu",
+  "acceptsReservations": "True",
+  "sameAs": [
+    "https://maps.google.com/?cid=2991319672935498844",
+    "https://www.instagram.com/restoran_maris/",
+    "https://www.tripadvisor.com/Restaurant_Review-g608723-d27691511-Reviews-Restaurant_Maris-Vodice_Sibenik_Knin_County_Dalmatia.html"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://artme-nx.github.io/restoran-maris-v6/#faq",
+  "mainEntity": [
+    {"@type":"Question","name":"Kada je Restoran Maris otvoren?","acceptedAnswer":{"@type":"Answer","text":"Maris je otvoren svaki dan od 8:00 do 24:00. Doručak se poslužuje do 12 h, a kuhinja radi kroz cijeli dan, za ručak i večeru."}},
+    {"@type":"Question","name":"Gdje se restoran nalazi?","acceptedAnswer":{"@type":"Answer","text":"Na adresi Artina ul. 13a, 22211 Vodice, u sklopu ACI marine Vodice. Terasa je uz sam gat, s pogledom na jahte i zaljev."}},
+    {"@type":"Question","name":"Kako rezervirati stol?","acceptedAnswer":{"@type":"Answer","text":"Rezervacije idu telefonom na +385 99 661 5770. U sezoni je rezervacija preporučljiva jer se predvečer terasa brzo popuni."}},
+    {"@type":"Question","name":"Poslužujete li doručak?","acceptedAnswer":{"@type":"Answer","text":"Da, doručak se poslužuje do 12 h. U ponudi su jaja na oko, omleti, kajgana, tost, kroasan te bečki doručak i doručak kuće s pršutom, kulenom i pancetom."}},
+    {"@type":"Question","name":"Ima li terasa pogled na more?","acceptedAnswer":{"@type":"Answer","text":"Ima. Restoran ima otvorenu terasu uz gatove ACI marine, pa je pogled na brodice, jarbole i zaljev. Dio terase je natkriven."}},
+    {"@type":"Question","name":"Imate li vegetarijanska i veganska jela?","acceptedAnswer":{"@type":"Answer","text":"Imamo. Na jelovniku su vegetarijanski rižoto (14,50 €) i vege omlet (9,40 €), a Google profil restorana navodi i veganske obroke."}},
+    {"@type":"Question","name":"Koliko košta objed?","acceptedAnswer":{"@type":"Answer","text":"Google navodi 20–40 € po osobi. Za orijentaciju: crni rižoto od sipe 16,50 €, pašticada s njokima 22,50 €, ramstek 23,50 €, dagnje na buzaru 29,00 € za kilogram."}},
+    {"@type":"Question","name":"Imate li jela za dvoje ili veće društvo?","acceptedAnswer":{"@type":"Answer","text":"Imamo. Miješano meso za 2 osobe stoji 43,00 €, a premium plata za 2 osobe s biftekom, ramstekom i janjetinom 73,00 €. Odresci T-bone i ribeye idu po kili."}},
+    {"@type":"Question","name":"Nudite li hranu za van i dostavu?","acceptedAnswer":{"@type":"Answer","text":"Uz konzumaciju u lokalu, Google profil restorana navodi i hranu za van te dostavu. Detalje potvrdite telefonom."}},
+    {"@type":"Question","name":"Na kojim je jezicima jelovnik?","acceptedAnswer":{"@type":"Answer","text":"Jelovnik je otisnut na hrvatskom, engleskom i njemačkom, sa svim jelima i cijenama."}},
+    {"@type":"Question","name":"Imate li koktele?","acceptedAnswer":{"@type":"Answer","text":"Imamo. Uz jelo se poslužuju kokteli, među njima i Aperol Spritz. Kokteli su posebno istaknuti među oznakama na Google profilu restorana."}},
+    {"@type":"Question","name":"Kakva je ponuda ribe?","acceptedAnswer":{"@type":"Answer","text":"Uz jelovnik s cijenama, na gradelama se pripremaju lignje, riba, tuna steak i riblja plata, a u ponudi su i pržene lignje te salata od hobotnice. Cijene ribe na upit."}}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -189,10 +278,10 @@
 <header id="hdr">
   <a href="#top" class="brand"><svg class="star" viewBox="0 0 48 48"><use href="#star"/></svg>Maris</a>
   <nav class="main" id="nav">
-    <a href="#manifest">Filozofija</a>
     <a href="#menu">Jelovnik</a>
-    <a href="#story">Priča</a>
+    <a href="#story">Gdje smo</a>
     <a href="#gallery">Galerija</a>
+    <a href="#faq">Info</a>
     <a href="#location">Kontakt</a>
   </nav>
   <button class="btn hdr-btn" data-open>Rezerviraj stol</button>
@@ -203,20 +292,20 @@
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg"></div>
   <div class="wrap hero-inner">
-    <p class="eyebrow"><svg class="star" viewBox="0 0 48 48"><use href="#star"/></svg>Vodice · Jadran · Od 1962.</p>
+    <p class="eyebrow"><svg class="star" viewBox="0 0 48 48"><use href="#star"/></svg>Vodice · ACI marina</p>
     <h1 data-words>Restoran <span class="it">Maris</span></h1>
-    <p class="tag">Kad se more smrkne, stol zasja. Zvijezda mora vodi svaku večer u Vodicama.</p>
+    <p class="tag">Roštilj, riba i odresci uz jarbole. Otvoreno svaki dan od 8 do ponoći.</p>
   </div>
-  <div class="hero-line"><span>Spusti se u dubinu</span><div class="bar"></div></div>
+  <div class="hero-line"><span>Pogledaj jelovnik</span><div class="bar"></div></div>
 </section>
 
 <!-- MANIFEST -->
 <section class="manifest" id="manifest">
   <div class="wrap">
     <svg class="star-c" viewBox="0 0 48 48"><use href="#star"/></svg>
-    <p class="eyebrow rv" style="margin-bottom:30px">Stella maris</p>
-    <h2 data-words>More daje, mi samo <span class="it">slušamo</span>. Sol, svjetlo i strpljenje Jadrana — to je sve što tanjuru treba.</h2>
-    <p class="rv">Ime <em>Maris</em> znači „od mora". Kuhamo ga doslovno: ono što izroni iz dubine, vraćamo na svjetlo stola — čisto, jednostavno i s poštovanjem.</p>
+    <p class="eyebrow rv" style="margin-bottom:30px">Tko smo</p>
+    <h2 data-words>Mediteranski restoran u ACI marini u Vodicama. Stol nekoliko koraka od <span class="it">gata</span>.</h2>
+    <p class="rv">Artina ul. 13a. Doručak se poslužuje do podne, a poslije toga rade gradele: lignje i riba na žaru, dagnje na buzaru, ramstek, biftek i odresci po kili. Jelovnik je na hrvatskom, engleskom i njemačkom.</p>
   </div>
 </section>
 
@@ -225,51 +314,77 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow rv">Jelovnik</p>
-      <h2 data-words>Plodovi <span class="it">dubine</span></h2>
+      <h2 data-words>Od doručka do <span class="it">gradela</span></h2>
     </div>
 
     <div class="menu-block rv">
-      <div class="cat"><h3>Riba</h3><div class="ln"></div><span class="num">01</span></div>
+      <div class="cat"><h3>Doručak</h3><div class="ln"></div><span class="num">01</span></div>
       <div class="dishes">
-        <div class="dish"><div class="dn">Brancin u soli</div><div class="dd">Divlji brancin pečen u kori morske soli, oslobođen uz stol, maslinovo ulje i limun.</div></div>
-        <div class="dish"><div class="dn">Orada s gradela</div><div class="dd">Na žaru s ružmarinom, blitva na lešo i pečeni krumpir.</div></div>
-        <div class="dish"><div class="dn">Tuna crveno pečena</div><div class="dd">Jadranska tuna kratko na vatri, krema od graška, ulje vlasca.</div></div>
-        <div class="dish"><div class="dn">Brodet od miješane ribe</div><div class="dd">Spori večernji brodet s palentom — recept koji pamti tri naraštaja.</div></div>
+        <div class="dish"><div class="dn"><span>Doručak kuće</span><span class="dp">16,50 €</span></div><div class="dd">Kuhano jaje, pršut, kulen, panceta, sir, mlada kapula.</div></div>
+        <div class="dish"><div class="dn"><span>Bečki doručak</span><span class="dp">14,50 €</span></div><div class="dd">Kuhano jaje, šunka, sir, maslac, marmelada.</div></div>
+        <div class="dish"><div class="dn"><span>Quesadilla s jajima, šunkom i sirom</span><span class="dp">13,50 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Jaja na oko (3 jaja)</span><span class="dp">6,90 €</span></div><div class="dd">Sa šunkom 7,90 € · s pancetom 8,40 € · s kobasicom 9,40 €.</div></div>
+        <div class="dish"><div class="dn"><span>Omlet</span><span class="dp">6,90 €</span></div><div class="dd">Sa šunkom ili sirom 7,90 € · šunka i sir 8,40 € · vege omlet 9,40 €.</div></div>
+        <div class="dish"><div class="dn"><span>Kajgana</span><span class="dp">6,90 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Tost šunka i cheddar</span><span class="dp">7,40 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Kroasan</span><span class="dp">3,00 €</span></div><div class="dd">S marmeladom ili čokoladom.</div></div>
       </div>
     </div>
 
     <div class="menu-block rv">
-      <div class="cat"><h3>Školjke</h3><div class="ln"></div><span class="num">02</span></div>
+      <div class="cat"><h3>Tjestenine i rižoti</h3><div class="ln"></div><span class="num">02</span></div>
       <div class="dishes">
-        <div class="dish"><div class="dn">Dagnje na buzaru</div><div class="dd">Vodičke dagnje u bijelom vinu, češnjaku i peršinu, uz domaći kruh.</div></div>
-        <div class="dish"><div class="dn">Kamenice na ledu</div><div class="dd">Sirove, s limunom i kapljicom mora — sezonski biser Jadrana.</div></div>
-        <div class="dish"><div class="dn">Kapice na maslacu</div><div class="dd">Jakovske kapice, maslac od limuna, mrvica čilija.</div></div>
-        <div class="dish"><div class="dn">Prstaci na buzaru</div><div class="dd">Rijetki morski datulji u laganom umaku od vina i rajčice.</div></div>
+        <div class="dish"><div class="dn"><span>Pašticada s njokima</span><span class="dp">22,50 €</span></div><div class="dd">Tradicionalna dalmatinska pašticada.</div></div>
+        <div class="dish"><div class="dn"><span>Pačji ragu s rigatonima</span><span class="dp">20,00 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Teleći rižoto</span><span class="dp">19,00 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Tagliatelle s plodovima mora</span><span class="dp">18,00 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Pljukanci s tartufima i pršutom</span><span class="dp">18,00 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Crni rižoto od sipe</span><span class="dp">16,50 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Ravioli u umaku od crnog vina</span><span class="dp">16,50 €</span></div></div>
+        <div class="dish"><div class="dn"><span>Vegetarijanski rižoto</span><span class="dp">14,50 €</span></div></div>
       </div>
     </div>
 
     <div class="menu-block rv">
-      <div class="cat"><h3>Plodovi mora</h3><div class="ln"></div><span class="num">03</span></div>
+      <div class="cat"><h3>Školjke</h3><div class="ln"></div><span class="num">03</span></div>
       <div class="dishes">
-        <div class="dish"><div class="dn">Crni rižoto sa sipom</div><div class="dd">Kremasta riža u sipinom crnilu, duboka boja noćnog mora.</div></div>
-        <div class="dish"><div class="dn">Jastog na buzaru za dvoje</div><div class="dd">Jadranski jastog, domaća tjestenina, umak od rajčice i konjaka.</div></div>
-        <div class="dish"><div class="dn">Hobotnica ispod peke</div><div class="dd">Polako pečena s krumpirom i začinskim biljem, mekana do kraja.</div></div>
-        <div class="dish"><div class="dn">Plata plodova mora</div><div class="dd">Škampi, kozice, lignje i školjke — Jadran na jednom pladnju.</div></div>
+        <div class="dish"><div class="dn"><span>Dagnje na buzaru</span><span class="dp">29,00 € / kg</span></div></div>
+        <div class="dish"><div class="dn"><span>Jakobove kapice</span><span class="dp">45,00 € / kg</span></div></div>
+        <div class="dish"><div class="dn"><span>Kamenice</span><span class="dp">5,50 € / kom</span></div></div>
       </div>
     </div>
+
+    <div class="menu-block rv">
+      <div class="cat"><h3>Glavna jela &middot; meso</h3><div class="ln"></div><span class="num">04</span></div>
+      <div class="dishes">
+        <div class="dish"><div class="dn"><span>Premium plata za 2 osobe</span><span class="dp">73,00 €</span></div><div class="dd">Biftek, ramstek, janjetina, pečeni krumpir, povrće na žaru.</div></div>
+        <div class="dish"><div class="dn"><span>Miješano meso za 2 osobe</span><span class="dp">43,00 €</span></div><div class="dd">Kobasice, piletina, pomfrit, povrće na žaru.</div></div>
+        <div class="dish"><div class="dn"><span>T-bone</span><span class="dp">70,00 € / kg</span></div><div class="dd">Prilozi se naplaćuju zasebno.</div></div>
+        <div class="dish"><div class="dn"><span>Ribeye</span><span class="dp">65,00 € / kg</span></div><div class="dd">Prilozi se naplaćuju zasebno.</div></div>
+        <div class="dish"><div class="dn"><span>Biftek</span><span class="dp">28,50 €</span></div><div class="dd">Prilozi se naplaćuju zasebno.</div></div>
+        <div class="dish"><div class="dn"><span>Ramstek</span><span class="dp">23,50 €</span></div><div class="dd">Prilozi se naplaćuju zasebno.</div></div>
+        <div class="dish"><div class="dn"><span>Janjetina na žaru</span><span class="dp">25,00 €</span></div><div class="dd">S pečenim krumpirom.</div></div>
+        <div class="dish"><div class="dn"><span>Teleći kotleti</span><span class="dp">20,00 €</span></div><div class="dd">S pečenim krumpirom.</div></div>
+        <div class="dish"><div class="dn"><span>Cordon bleu</span><span class="dp">18,50 €</span></div><div class="dd">S pomfritom.</div></div>
+        <div class="dish"><div class="dn"><span>Pileći file na žaru</span><span class="dp">17,50 €</span></div><div class="dd">S pomfritom.</div></div>
+      </div>
+    </div>
+    <!-- TODO[klijent]: cijene ribe i plodova mora nisu objavljene na javnom jelovniku. Dostaviti aktualni cjenik (riba po kili, plate) i po potrebi ostatak ponude (predjela, deserti, karta pića). -->
+    <p class="menu-note rv"><strong>Riba i plodovi mora s gradela</strong> uz jelovnik: pržene lignje, lignje na žaru, riba na žaru, tuna steak, riblja plata, salata od hobotnice, hobotnica na žaru. Cijene na upit.</p>
+    <p class="menu-note rv" style="margin-top:10px">Jelovnik je na hrvatskom, engleskom i njemačkom. Cijene su preuzete s jelovnika lokala; moguće su izmjene.</p>
   </div>
 </section>
 
 <!-- STORY -->
 <section class="story" id="story">
   <div class="wrap story-grid">
-    <div class="story-img"><img id="storyImg" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=80" alt="Večera s plodovima mora pod svjetlom svijeća" /></div>
+    <div class="story-img"><img id="storyImg" src="img/maris-plata-prsut-sir-marina-suton.webp" width="1000" height="1333" loading="lazy" alt="Daska s pršutom, sirom, maslinama i kiselim krastavcima na stolu terase, jarboli ACI marine Vodice u plavom satu" /></div>
     <div class="story-txt">
-      <p class="eyebrow rv">Naša priča</p>
-      <h2 data-words>Tri naraštaja, <span class="it">jedno more</span></h2>
-      <p class="rv">Maris je rođen na vodičkoj rivi 1962., kao stol za kojim se dijelio dnevni ulov. <strong>Tri naraštaja kasnije</strong> isti horizont nas vodi, a more je i dalje jedini glavni kuhar.</p>
-      <p class="rv">Svako jutro biramo ribu prije zore — samo ono što je Jadran toga dana ponudio. Uvečer, kad se more smrkne, palimo svijeće i to isto more poslužimo na svjetlu.</p>
-      <p class="rv">Vjerujemo u <strong>mjeru</strong>: malo vatre, malo soli, mnogo poštovanja. Tako okus pučine ostaje netaknut.</p>
+      <p class="eyebrow rv">Gdje smo</p>
+      <h2 data-words>Uz gat, od jutra do <span class="it">ponoći</span></h2>
+      <p class="rv">Maris stoji na adresi Artina ul. 13a, u <strong>ACI marini u Vodicama</strong>. Terasa je nekoliko koraka od gata, a pogled ide na jarbole i zaljev. Kuhinja radi svaki dan od 8 do ponoći.</p>
+      <p class="rv">Doručak se poslužuje do podne, dok posade doručkuju prije isplovljavanja: jaja, omleti, doručak kuće s pršutom i kulenom. Poslije podne rade gradele, a s njih dolaze lignje i riba na žaru, ramstek, biftek te T-bone i ribeye po kili.</p>
+      <p class="rv">Jelovnik je otisnut na <strong>hrvatskom, engleskom i njemačkom</strong>. Na Googleu Maris ima ocjenu 4,9 iz 536 recenzija.</p>
     </div>
   </div>
 </section>
@@ -279,14 +394,74 @@
   <div class="wrap">
     <div class="head">
       <p class="eyebrow rv">Galerija</p>
-      <h2 data-words>Večeri uz <span class="it">pučinu</span></h2>
+      <h2 data-words>Stol, gat i <span class="it">gradele</span></h2>
     </div>
     <div class="gal-grid">
-      <figure class="g1 rv"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1300&q=80" alt="Topli interijer restorana navečer"></figure>
-      <figure class="g2 rv"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Svježa riba na ledu"></figure>
-      <figure class="g3 rv"><img src="https://images.unsplash.com/photo-1535140728325-a4d3707eee61?auto=format&fit=crop&w=800&q=80" alt="Plodovi mora na tanjuru"></figure>
-      <figure class="g4 rv"><img src="https://images.unsplash.com/photo-1514516345957-556ca7d90a29?auto=format&fit=crop&w=800&q=80" alt="More u suton"></figure>
-      <figure class="g5 rv"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Školjke"></figure>
+      <figure class="g1 rv"><img src="img/maris-interijer-neon-znak.webp" width="1400" height="1050" loading="lazy" alt="Unutrašnjost Restorana Maris s osvijetljenim znakom Maris Restaurant na zidu od bijelog kamena"></figure>
+      <figure class="g2 rv"><img src="img/maris-natkrivena-terasa-vecer.webp" width="900" height="1200" loading="lazy" alt="Natkrivena terasa Restorana Maris navečer, postavljeni stolovi uz staklenu stijenu prema marini"></figure>
+      <figure class="g3 rv"><img src="img/maris-dagnje-na-buzaru.webp" width="1200" height="1114" loading="lazy" alt="Dagnje na buzaru u bijeloj zdjeli, posute peršinom"></figure>
+      <figure class="g4 rv"><img src="img/maris-marina-zalazak.webp" width="900" height="1200" loading="lazy" alt="Zalazak sunca nad brodicama i jarbolima u ACI marini Vodice"></figure>
+      <figure class="g5 rv"><img src="img/maris-lignje-na-zaru.webp" width="760" height="1013" loading="lazy" alt="Lignje s gradela na tamnom tanjuru, uz limun i blitvu"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow rv">Česta pitanja</p>
+      <h2 data-words>Dobro je <span class="it">znati</span></h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item rv">
+        <h3>Kada je Restoran Maris otvoren?</h3>
+        <p>Maris je otvoren svaki dan od 8:00 do 24:00. Doručak se poslužuje do 12 h, a kuhinja radi kroz cijeli dan, za ručak i večeru.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Gdje se restoran nalazi?</h3>
+        <p>Na adresi Artina ul. 13a, 22211 Vodice, u sklopu ACI marine Vodice. Terasa je uz sam gat, s pogledom na jahte i zaljev.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Kako rezervirati stol?</h3>
+        <p>Rezervacije idu telefonom na <a href="tel:+385996615770">+385 99 661 5770</a>. U sezoni je rezervacija preporučljiva jer se predvečer terasa brzo popuni.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Poslužujete li doručak?</h3>
+        <p>Da, doručak se poslužuje do 12 h. U ponudi su jaja na oko, omleti, kajgana, tost, kroasan te bečki doručak i doručak kuće s pršutom, kulenom i pancetom.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Ima li terasa pogled na more?</h3>
+        <p>Ima. Restoran ima otvorenu terasu uz gatove ACI marine, pa je pogled na brodice, jarbole i zaljev. Dio terase je natkriven.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Imate li vegetarijanska i veganska jela?</h3>
+        <p>Imamo. Na jelovniku su vegetarijanski rižoto (14,50 €) i vege omlet (9,40 €), a Google profil restorana navodi i veganske obroke.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Koliko košta objed?</h3>
+        <p>Google navodi 20–40 € po osobi. Za orijentaciju: crni rižoto od sipe 16,50 €, pašticada s njokima 22,50 €, ramstek 23,50 €, dagnje na buzaru 29,00 € za kilogram.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Imate li jela za dvoje ili veće društvo?</h3>
+        <p>Imamo. Miješano meso za 2 osobe stoji 43,00 €, a premium plata za 2 osobe s biftekom, ramstekom i janjetinom 73,00 €. Odresci T-bone i ribeye idu po kili.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Nudite li hranu za van i dostavu?</h3>
+        <p>Uz konzumaciju u lokalu, Google profil restorana navodi i hranu za van te dostavu. Detalje potvrdite telefonom.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Na kojim je jezicima jelovnik?</h3>
+        <p>Jelovnik je otisnut na hrvatskom, engleskom i njemačkom, sa svim jelima i cijenama.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Imate li koktele?</h3>
+        <p>Imamo. Uz jelo se poslužuju kokteli, među njima i Aperol Spritz. Kokteli su posebno istaknuti među oznakama na Google profilu restorana.</p>
+      </div>
+      <div class="faq-item rv">
+        <h3>Kakva je ponuda ribe?</h3>
+        <p>Uz jelovnik s cijenama, na gradelama se pripremaju lignje, riba, tuna steak i riblja plata, a u ponudi su i pržene lignje te salata od hobotnice. Cijene ribe na upit.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -296,20 +471,21 @@
   <div class="wrap loc-grid">
     <div>
       <p class="eyebrow rv">Posjetite nas</p>
-      <h2 data-words>Na rivi, <span class="it">pod zvijezdama</span></h2>
-      <p class="rv">Pronaći ćete nas uz vodičku marinu — ondje gdje palme, jarboli i svjetla zaljeva susreću noć. Stol uz more čeka vašu večer.</p>
+      <h2 data-words>Artina 13a, <span class="it">ACI marina</span></h2>
+      <!-- TODO[klijent]: parking — nemamo potvrđen podatak o parkingu za goste. Dopuniti kad klijent potvrdi. -->
+      <p class="rv">Restoran Maris nalazi se na adresi Artina ul. 13a, 22211 Vodice, unutar ACI marine Vodice (plus kod QQ5H+7M). Stolovi su nekoliko koraka od gata, s pogledom na jarbole i vodički zaljev. Restoran radi svaki dan od 8 do ponoći: doručak do podne, kad posade doručkuju prije isplovljavanja, zatim ručak i večera s gradela. Jelovnik je na hrvatskom, engleskom i njemačkom. Stol se rezervira telefonom.</p>
       <div class="hours rv">
-        <div class="row"><span>Ponedjeljak — Petak</span><span>17:00 — 24:00</span></div>
-        <div class="row"><span>Subota</span><span>12:00 — 01:00</span></div>
-        <div class="row"><span>Nedjelja</span><span>12:00 — 24:00</span></div>
+        <div class="row"><span>Ponedjeljak — Nedjelja</span><span>08:00 — 24:00</span></div>
+        <div class="row"><span>Doručak</span><span>do 12:00</span></div>
       </div>
       <div class="contact rv">
-        <p style="color:var(--muted);margin-bottom:8px">Vodice, Hrvatska</p>
+        <p style="color:var(--muted);margin-bottom:8px">Artina ul. 13a, 22211 Vodice, Hrvatska</p>
         Rezervacije: <a href="tel:+385996615770">+385 99 661 5770</a>
+        <p style="color:var(--muted);margin-top:14px;font-size:14.5px">Instagram: <a href="https://www.instagram.com/restoran_maris/" rel="noopener">@restoran_maris</a></p>
       </div>
     </div>
     <div class="map-wrap rv">
-      <iframe class="map-frame" src="https://maps.google.com/maps?q=Restoran+Maris+Vodice&output=embed" loading="lazy" title="Restoran Maris Vodice — karta"></iframe>
+      <iframe class="map-frame" src="https://maps.google.com/maps?q=Artina+ul.+13a,+22211+Vodice&z=17&output=embed" loading="lazy" title="Restoran Maris, Artina ul. 13a, Vodice — karta"></iframe>
     </div>
   </div>
 </section>
@@ -319,15 +495,17 @@
   <div class="wrap">
     <svg class="star" viewBox="0 0 48 48"><use href="#star"/></svg>
     <div class="fname">Restoran Maris</div>
-    <div class="ftag">Stella maris — zvijezda mora</div>
+    <div class="ftag">Artina ul. 13a · ACI marina Vodice</div>
     <div class="fphone"><a href="tel:+385996615770">+385 99 661 5770</a></div>
     <div class="fcols">
       <a href="#menu">Jelovnik</a>
-      <a href="#story">Priča</a>
+      <a href="#story">Gdje smo</a>
       <a href="#gallery">Galerija</a>
+      <a href="#faq">Info</a>
       <a href="#location">Kontakt</a>
+      <a href="https://www.instagram.com/restoran_maris/" rel="noopener">Instagram</a>
     </div>
-    <div class="cr">© 2026 Restoran Maris · Vodice, Jadran · Sva prava pridržana</div>
+    <div class="cr">© 2026 Restoran Maris · Artina ul. 13a, 22211 Vodice · Otvoreno svaki dan 8–24 h</div>
   </div>
 </footer>
 
@@ -339,7 +517,7 @@
   <button class="x" data-close aria-label="Zatvori">×</button>
   <svg class="star" viewBox="0 0 48 48"><use href="#star"/></svg>
   <h3>Rezervirajte stol</h3>
-  <p>Čuvamo vam mjesto uz more — javite nam večer i mi pripremamo ostalo.</p>
+  <p>Pošaljite upit ili nazovite. U sezoni je rezervacija preporučljiva jer se terasa predvečer brzo popuni.</p>
   <form onsubmit="return false">
     <label>Ime i prezime</label><input type="text" placeholder="Vaše ime" />
     <label>Broj gostiju</label><input type="number" min="1" placeholder="2" />
